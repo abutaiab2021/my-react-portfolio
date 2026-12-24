@@ -20,29 +20,29 @@ const Hero = () => {
     {
       name: "Facebook",
       icon: <FaFacebook />,
-      link: "YOUR_FACEBOOK_URL",
+      link: "www.facbook.com",
     },
     {
       name: "LinkedIn",
       icon: <FaLinkedin />,
-      link: "YOUR_LINKEDIN_URL",
+      link: "https://www.linkedin.com/in/abutaiab/",
     },
     {
       name: "Email",
       icon: <FaEnvelope />,
-      link: "mailto:YOUR_EMAIL",
+      link: "mailto:abutaiabcse95@gmail.com",
     },
     {
       name: "WhatsApp",
       icon: <FaWhatsapp />,
-      link: "https://wa.me/YOUR_PHONE_NUMBER",
+      link: "https://wa.me/01686087468",
     },
   ];
 
   return (
     <section
       id="home"
-      className="relative overflow-hidden min-h-[calc(100vh-80px)] bg-[#030b17] text-white flex items-center px-6 md:px-12 lg:px-20 py-16"
+      className="relative overflow-hidden min-h-[calc(100vh-80px)] bg-[#030b17] text-white flex items-center px-6 md:px-12 lg:px-20 pt-28 md:pt-32 pb-16"
     >
       {/* BACKGROUND EFFECTS */}
       <div className="absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 blur-[120px] rounded-full"></div>
