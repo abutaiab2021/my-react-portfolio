@@ -4,11 +4,10 @@ const skillCategories = [
     description: "Enterprise application and database development.",
     skills: [
       "Oracle Database",
-      "Oracle APEX",
-      "Oracle Forms",
-      "Oracle Report",
-      "PL/SQL",
+      "MongoDB",
       "SQL",
+      "PL/SQL",
+      "Oracle APEX",
     ],
   },
   {
@@ -24,7 +23,14 @@ const skillCategories = [
   {
     title: "Development Tools",
     description: "Tools used in daily development workflows.",
-    skills: ["Git", "GitHub", "VS Code", "Jasper Reports", "IReports"],
+    skills: ["Git",
+      "GitHub",
+      "VS Code",
+      "Toad",
+      "IReports",
+      "Oracle Forms",
+      "Oracle Report",
+      "Jasper Reports",],
   },
 ];
 

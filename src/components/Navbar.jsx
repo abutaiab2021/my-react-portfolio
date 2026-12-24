@@ -12,6 +12,8 @@ const Navbar = () => {
     { name: "About", id: "about" },
     { name: "Skills", id: "skills" },
     { name: "Services", id: "services" },
+    { name: "Experiences", id: "experiences" },
+    { name: "Trainings", id: "trainings" },
     { name: "Projects", id: "projects" },
     { name: "Contact", id: "contact" },
   ];
