@@ -1,77 +1,46 @@
-import { useState, useEffect } from "react";
+import logo from "../assets/logo.png";
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState("home");
-
-  const navLinks = [
-    { name: "Home", id: "home" },
-    { name: "About", id: "about" },
-    { name: "Skills", id: "skills" },
-    { name: "Services", id: "services" },
-    { name: "Projects", id: "projects" },
-    { name: "Contact", id: "contact" },
-  ];
-
-  useEffect(() => {
-    const sections = document.querySelectorAll("section[id]");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-30% 0px -60% 0px",
-      },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div className="navbar bg-[#070b14] text-white border-b border-cyan-400/10 px-6 md:px-12 lg:px-16 sticky top-0 z-50">
-      {/* LOGO */}
+    <div className="navbar sticky top-0 z-50 bg-[#07111c] border-b border-cyan-400/20 px-6 md:px-12">
+      {/* LEFT LOGO */}
       <div className="navbar-start">
-        <a
-          href="#home"
-          className="text-2xl md:text-3xl font-bold text-cyan-400"
-        >
-          Abu Taiab<span className="text-white">.</span>
+        <a href="#home" className="flex items-center gap-4">
+          <img src={logo} alt="AT Logo" className="w-16 h-14 object-contain" />
+
+          <div className="h-10 w-px bg-gray-600"></div>
+
+          <h1 className="text-2xl md:text-3xl font-bold text-white">
+            Abu <span className="text-cyan-400">Taiab.</span>
+          </h1>
         </a>
       </div>
 
-      {/* NAVIGATION LINKS */}
+      {/* CENTER MENU */}
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal gap-2">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className={`font-semibold transition-all duration-300 ${
-                  activeSection === link.id
-                    ? "text-cyan-400 bg-cyan-400/10 border-b-2 border-cyan-400 rounded-none"
-                    : "text-gray-300 hover:text-cyan-400"
-                }`}
-              >
-                {link.name}
-              </a>
-            </li>
-          ))}
+        <ul className="menu menu-horizontal gap-3 text-base">
+          {["Home", "About", "Skills", "Services", "Projects", "Contact"].map(
+            (item) => (
+              <li key={item}>
+                <a
+                  href={`#${item.toLowerCase()}`}
+                  className="text-gray-300 hover:text-cyan-400 font-medium hover:bg-transparent"
+                >
+                  {item}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
       </div>
 
-      {/* HIRE ME BUTTON */}
+      {/* RIGHT BUTTON */}
       <div className="navbar-end">
         <a
           href="#contact"
-          className="btn bg-cyan-400 text-slate-950 border-none hover:bg-cyan-300 font-bold px-6"
+          className="btn bg-cyan-400 text-slate-950 border-none rounded-full px-7 hover:bg-cyan-300"
         >
-          Hire Me
+          Hire Me →
         </a>
       </div>
     </div>

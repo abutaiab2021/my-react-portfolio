@@ -1,130 +1,146 @@
+import profile from "../assets/official_photo.png";
+
 import {
   FaGithub,
+  FaFacebook,
   FaLinkedin,
   FaEnvelope,
-  FaFacebook,
   FaWhatsapp,
+  FaTelegramPlane,
   FaDownload,
 } from "react-icons/fa";
-import profile from "../../public/profile.webp";
+
+import { ArrowRight } from "lucide-react";
 
 const Hero = () => {
+  const socialLinks = [
+    {
+      name: "GitHub",
+      icon: <FaGithub />,
+      link: "https://github.com/abutaiab2021",
+    },
+    {
+      name: "Facebook",
+      icon: <FaFacebook />,
+      link: "YOUR_FACEBOOK_URL",
+    },
+    {
+      name: "LinkedIn",
+      icon: <FaLinkedin />,
+      link: "YOUR_LINKEDIN_URL",
+    },
+    {
+      name: "Email",
+      icon: <FaEnvelope />,
+      link: "mailto:YOUR_EMAIL",
+    },
+    {
+      name: "WhatsApp",
+      icon: <FaWhatsapp />,
+      link: "https://wa.me/YOUR_PHONE_NUMBER",
+    },
+  ];
+
   return (
     <section
       id="home"
-      className="min-h-[85vh] bg-[#0b1119] flex items-center px-6 md:px-16 lg:px-24 py-16"
+      className="relative overflow-hidden min-h-[calc(100vh-80px)] bg-[#030b17] text-white flex items-center px-6 md:px-12 lg:px-20 py-16"
     >
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      {/* BACKGROUND EFFECTS */}
+      <div className="absolute top-20 right-10 w-72 h-72 bg-cyan-500/10 blur-[120px] rounded-full"></div>
+
+      <div className="absolute bottom-0 left-1/3 w-96 h-64 bg-blue-600/10 blur-[120px] rounded-full"></div>
+
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
         {/* LEFT CONTENT */}
         <div>
-          <p className="text-cyan-400 font-semibold tracking-widest mb-4">
+          <p className="text-cyan-400 text-lg md:text-xl font-bold tracking-[5px] mb-5">
             HELLO, I'M
           </p>
 
-          <h1 className="text-4xl md:text-6xl font-bold mb-5 text-slate-100">
-            Hi, I'm Abu Taiab
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
+            Hi, I'm <span className="text-cyan-400">Abu Taiab</span>
           </h1>
 
-          <h2 className="text-2xl md:text-3xl font-semibold text-cyan-400 mb-6">
+          <h2 className="text-2xl md:text-4xl font-bold mb-6">
             Software Developer
           </h2>
 
-          <p className="text-gray-400 text-lg leading-8 mb-8">
+          <div className="w-20 h-1.5 bg-cyan-400 rounded-full mb-6 shadow-[0_0_15px_#06b6d4]"></div>
+
+          <p className="text-gray-300 text-base md:text-lg leading-8 max-w-2xl mb-9">
             I am a software developer with 8 years of professional IT
             experience. I specialize in Oracle APEX, Oracle Database and PL/SQL.
             Currently expanding my skills in modern frontend development with
             React.
           </p>
 
-          {/* BUTTONS */}
-          <div className="flex gap-4 flex-wrap">
+          {/* ACTION BUTTONS */}
+          <div className="flex flex-wrap gap-4 mb-10">
             <a
               href="#projects"
-              className="btn bg-cyan-400 text-slate-950 border-none font-bold hover:bg-cyan-300 hover:shadow-[0_0_25px_#22d3ee] transition"
+              className="btn rounded-full px-8 h-14 bg-cyan-400 border-none text-slate-950 text-base hover:bg-cyan-300 hover:shadow-[0_0_25px_#06b6d4]"
             >
-              VIEW PROJECTS
+              <FaTelegramPlane size={20} />
+              View Projects
             </a>
 
             <a
-              href="../../public/resume.pdf"
+              href="/resume.pdf"
               download
-              className="btn btn-outline border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black"
+              className="btn rounded-full px-8 h-14 bg-transparent border-2 border-cyan-400 text-white text-base hover:bg-cyan-400 hover:text-black"
             >
-              DOWNLOAD CV <FaDownload size={20} />
+              <FaDownload size={18} />
+              Download CV
             </a>
           </div>
 
-          {/* SOCIAL LINKS */}
-          <div className="mt-8">
-            <p className="text-gray-400 text-sm font-semibold tracking-wider mb-5">
-              CONNECT WITH ME
-            </p>
+          {/* SOCIAL MEDIA */}
+          <div>
+            <div className="flex items-center gap-5 mb-6">
+              <h3 className="text-gray-300 font-bold tracking-[3px] text-sm md:text-base whitespace-nowrap">
+                CONNECT WITH ME
+              </h3>
 
-            <div className="flex flex-wrap items-center gap-5">
-              {/* GitHub */}
-              <a
-                href="https://github.com/abutaiab2021"
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
-              >
-                <FaGithub size={32} />
-                <span className="text-sm font-medium">GitHub</span>
-              </a>
+              <div className="h-px bg-gradient-to-r from-cyan-400 to-transparent flex-1"></div>
+            </div>
 
-              {/* Facebook */}
-              <a
-                href="YOUR_FACEBOOK_URL"
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
-              >
-                <FaFacebook size={32} />
-                <span className="text-sm font-medium">Facebook</span>
-              </a>
+            <div className="flex flex-wrap gap-6 md:gap-8">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.link}
+                  target={social.name === "Email" ? undefined : "_blank"}
+                  rel={social.name === "Email" ? undefined : "noreferrer"}
+                  aria-label={social.name}
+                  className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-2 transition duration-300"
+                >
+                  <span className="text-3xl md:text-4xl">{social.icon}</span>
 
-              {/* LinkedIn */}
-              <a
-                href="YOUR_LINKEDIN_URL"
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
-              >
-                <FaLinkedin size={32} />
-                <span className="text-sm font-medium">LinkedIn</span>
-              </a>
-
-              {/* Email */}
-              <a
-                href="mailto:YOUR_EMAIL@gmail.com"
-                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
-              >
-                <FaEnvelope size={32} />
-                <span className="text-sm font-medium">Email</span>
-              </a>
-
-              {/* WhatsApp */}
-              <a
-                href="https://wa.me/YOUR_PHONE_NUMBER"
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
-              >
-                <FaWhatsapp size={32} />
-                <span className="text-sm font-medium">WhatsApp</span>
-              </a>
+                  <span className="text-sm text-gray-300">{social.name}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
         {/* RIGHT PROFILE IMAGE */}
-        <div className="flex justify-center">
-          <div className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full border-4 border-cyan-400 p-2 shadow-[0_0_35px_#22d3ee] hover:shadow-[0_0_55px_#22d3ee] transition duration-500">
-            <img
-              src={profile}
-              alt="Abu Taiab - Software Developer"
-              className="w-full h-full object-cover object-top rounded-full"
-            />
+        <div className="flex justify-center lg:justify-end">
+          <div className="relative w-72 h-72 md:w-[420px] md:h-[420px] lg:w-[490px] lg:h-[490px] flex items-center justify-center">
+            {/* OUTER GLOW */}
+            <div className="absolute inset-0 rounded-full border border-cyan-400/30 shadow-[0_0_50px_#06b6d430]"></div>
+
+            {/* ROTATING RING */}
+            <div className="absolute inset-3 rounded-full border-[7px] border-cyan-400 border-l-transparent border-r-transparent animate-spin [animation-duration:12s]"></div>
+
+            {/* IMAGE BORDER */}
+            <div className="relative w-[88%] h-[88%] rounded-full p-2 border-[6px] border-cyan-400 shadow-[0_0_35px_#06b6d4,0_0_70px_#06b6d450]">
+              <img
+                src={profile}
+                alt="Abu Taiab - Software Developer"
+                className="w-full h-full object-cover object-top rounded-full"
+              />
+            </div>
           </div>
         </div>
       </div>
