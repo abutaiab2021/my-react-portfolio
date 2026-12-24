@@ -1,2 +1,16 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+@theme {
+  --color-cyan-custom: #22d3ee;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0b1119;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
