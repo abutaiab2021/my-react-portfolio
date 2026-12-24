@@ -1,3 +1,4 @@
+import profile from "../assets/profile.webp";
 import {
   FaCode,
   FaBolt,
@@ -6,8 +7,6 @@ import {
   FaGithub,
   FaEnvelope,
 } from "react-icons/fa";
-
-import profile from "../assets/official_photo.png";
 
 const About = () => {
   // Feature Cards Data

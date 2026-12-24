@@ -1,4 +1,4 @@
-import profile from "../assets/official_photo.png";
+import profile from "../assets/profile.webp";
 
 import {
   FaGithub,
@@ -9,8 +9,6 @@ import {
   FaTelegramPlane,
   FaDownload,
 } from "react-icons/fa";
-
-import { ArrowRight } from "lucide-react";
 
 const Hero = () => {
   const socialLinks = [
@@ -54,10 +52,6 @@ const Hero = () => {
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
         {/* LEFT CONTENT */}
         <div>
-          <p className="text-cyan-400 text-lg md:text-xl font-bold tracking-[5px] mb-5">
-            HELLO, I'M
-          </p>
-
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4">
             Hi, I'm <span className="text-cyan-400">Abu Taiab</span>
           </h1>
