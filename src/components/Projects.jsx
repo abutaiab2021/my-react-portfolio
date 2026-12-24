@@ -1,6 +1,6 @@
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 import insurance from "../assets/insurance.png";
-import enterprise from "../assets/enterprige.png";
+import enterprise from "../assets/enterprise.png";
 import family from "../assets/family.png";
 import payoo from "../assets/payoo.png";
 import job from "../assets/job.png";
