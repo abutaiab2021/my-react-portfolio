@@ -54,59 +54,66 @@ const Hero = () => {
             </a>
           </div>
 
-          {/* SOCIAL ICONS */}
-          <div className="flex items-center gap-6 mt-8">
-            {/* GitHub */}
-            <a
-              href="https://github.com/abutaiab2021"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
-            >
-              <FaGithub size={35} />
-            </a>
+          {/* SOCIAL LINKS */}
+          <div className="mt-8">
+            <p className="text-gray-400 text-sm font-semibold tracking-wider mb-5">
+              CONNECT WITH ME
+            </p>
 
-            {/* Facebook */}
-            <a
-              href="https://www.facebook.com/abu.taiab.95"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="facebook"
-              className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
-            >
-              <FaFacebook size={35} />
-            </a>
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/abutaiab/"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
-            >
-              <FaLinkedin size={35} />
-            </a>
+            <div className="flex flex-wrap items-center gap-5">
+              {/* GitHub */}
+              <a
+                href="https://github.com/abutaiab2021"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
+              >
+                <FaGithub size={32} />
+                <span className="text-sm font-medium">GitHub</span>
+              </a>
 
-            {/* Email */}
-            <a
-              href="mailto:abutaiabcse95@gmail.com"
-              aria-label="Email"
-              className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
-            >
-              <FaEnvelope size={35} />
-            </a>
+              {/* Facebook */}
+              <a
+                href="YOUR_FACEBOOK_URL"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
+              >
+                <FaFacebook size={32} />
+                <span className="text-sm font-medium">Facebook</span>
+              </a>
 
-            {/* WhatsApp */}
-            <a
-              href="https://wa.me/8801686087468"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-              className="text-cyan-400 hover:text-green-400 hover:scale-125 transition duration-300"
-            >
-              <FaWhatsapp size={35} />
-            </a>
+              {/* LinkedIn */}
+              <a
+                href="YOUR_LINKEDIN_URL"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
+              >
+                <FaLinkedin size={32} />
+                <span className="text-sm font-medium">LinkedIn</span>
+              </a>
+
+              {/* Email */}
+              <a
+                href="mailto:YOUR_EMAIL@gmail.com"
+                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
+              >
+                <FaEnvelope size={32} />
+                <span className="text-sm font-medium">Email</span>
+              </a>
+
+              {/* WhatsApp */}
+              <a
+                href="https://wa.me/YOUR_PHONE_NUMBER"
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col items-center gap-2 text-cyan-400 hover:text-white hover:-translate-y-1 transition duration-300"
+              >
+                <FaWhatsapp size={32} />
+                <span className="text-sm font-medium">WhatsApp</span>
+              </a>
+            </div>
           </div>
         </div>
 
