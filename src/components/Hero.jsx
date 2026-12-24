@@ -1,4 +1,11 @@
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import {
+  FaGithub,
+  FaLinkedin,
+  FaEnvelope,
+  FaFacebook,
+  FaWhatsapp,
+  FaDownload,
+} from "react-icons/fa";
 import profile from "../../public/profile.webp";
 
 const Hero = () => {
@@ -39,11 +46,11 @@ const Hero = () => {
             </a>
 
             <a
-              href="/resume.pdf"
+              href="../../public/resume.pdf"
               download
               className="btn btn-outline border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-black"
             >
-              DOWNLOAD CV
+              DOWNLOAD CV <FaDownload size={20} />
             </a>
           </div>
 
@@ -60,9 +67,19 @@ const Hero = () => {
               <FaGithub size={35} />
             </a>
 
+            {/* Facebook */}
+            <a
+              href="https://www.facebook.com/abu.taiab.95"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="facebook"
+              className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
+            >
+              <FaFacebook size={35} />
+            </a>
             {/* LinkedIn */}
             <a
-              href="YOUR_LINKEDIN_URL"
+              href="https://www.linkedin.com/in/abutaiab/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -73,11 +90,22 @@ const Hero = () => {
 
             {/* Email */}
             <a
-              href="mailto:YOUR_EMAIL@gmail.com"
+              href="mailto:abutaiabcse95@gmail.com"
               aria-label="Email"
               className="text-cyan-400 hover:text-white hover:scale-125 transition duration-300"
             >
               <FaEnvelope size={35} />
+            </a>
+
+            {/* WhatsApp */}
+            <a
+              href="https://wa.me/8801686087468"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="text-cyan-400 hover:text-green-400 hover:scale-125 transition duration-300"
+            >
+              <FaWhatsapp size={35} />
             </a>
           </div>
         </div>
