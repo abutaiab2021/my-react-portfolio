@@ -1,4 +1,6 @@
+
 import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+
 import insurance from "../assets/insurance.png";
 import enterprise from "../assets/enterprise.png";
 import family from "../assets/family.png";
@@ -79,25 +81,25 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="bg-[#070b14] text-white py-24 px-6 md:px-10 lg:px-12"
+      className="bg-base-100 text-base-content py-24 px-6 md:px-10 lg:px-12"
     >
       <div className="max-w-7xl mx-auto">
         {/* SECTION HEADER */}
         <div className="text-center mb-16">
-          <p className="text-cyan-400 font-semibold tracking-[4px] mb-3">
+          <p className="text-primary font-semibold tracking-[4px] mb-3">
             MY RECENT WORK
           </p>
 
           <h2 className="text-4xl md:text-5xl font-bold">
-            Featured <span className="text-cyan-400">Projects</span>
+            Featured <span className="text-primary">Projects</span>
           </h2>
 
-          <p className="text-gray-400 mt-5 max-w-2xl mx-auto leading-7">
+          <p className="text-base-content/70 mt-5 max-w-2xl mx-auto leading-7">
             Explore some of my professional and personal projects that showcase
             my development skills and experience.
           </p>
 
-          <div className="w-24 h-1 bg-cyan-400 mx-auto mt-5 rounded-full"></div>
+          <div className="w-24 h-1 bg-primary mx-auto mt-5 rounded-full"></div>
         </div>
 
         {/* PROJECT GRID */}
@@ -105,9 +107,9 @@ const Projects = () => {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="group bg-[#0d1420] border border-white/10
+              className="group bg-base-200 border border-base-300
               rounded-2xl overflow-hidden
-              hover:border-cyan-400/60
+              hover:border-primary/60
               hover:-translate-y-2
               hover:shadow-[0_0_30px_#22d3ee20]
               transition-all duration-500"
@@ -123,28 +125,31 @@ const Projects = () => {
 
                 <div
                   className="absolute inset-0 bg-gradient-to-t
-                from-[#070b14]/80 via-transparent to-transparent"
+                  from-base-100/80 via-transparent to-transparent"
                 ></div>
 
-                {/* <span
+                {/* PROJECT CATEGORY */}
+                {/* 
+                <span
                   className="absolute top-4 left-4
-                bg-cyan-400 text-black text-xs font-bold
-                px-3 py-2 rounded-full"
+                  bg-primary text-primary-content text-xs font-bold
+                  px-3 py-2 rounded-full"
                 >
                   {project.category}
-                </span> */}
+                </span>
+                */}
               </div>
 
               {/* PROJECT DETAILS */}
               <div className="p-6">
                 <h3
                   className="text-xl font-bold mb-3
-                group-hover:text-cyan-400 transition"
+                  group-hover:text-primary transition"
                 >
                   {project.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm leading-7 mb-5">
+                <p className="text-base-content/70 text-sm leading-7 mb-5">
                   {project.description}
                 </p>
 
@@ -153,8 +158,8 @@ const Projects = () => {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="text-cyan-300 text-xs font-medium
-                      bg-cyan-400/10 border border-cyan-400/20
+                      className="text-primary text-xs font-medium
+                      bg-primary/10 border border-primary/20
                       px-3 py-2 rounded-full"
                     >
                       {tech}
@@ -168,8 +173,7 @@ const Projects = () => {
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-sm bg-cyan-400
-                    text-black border-none hover:bg-cyan-300"
+                    className="btn btn-sm btn-primary"
                   >
                     <FaExternalLinkAlt />
                     Live Demo
@@ -179,9 +183,7 @@ const Projects = () => {
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn btn-sm bg-[#151c29]
-                    text-gray-300 border border-white/10
-                    hover:border-cyan-400 hover:text-cyan-400"
+                    className="btn btn-sm btn-outline btn-primary"
                   >
                     <FaGithub />
                     Source Code

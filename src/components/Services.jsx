@@ -1,3 +1,4 @@
+
 import {
   FaDatabase,
   FaCode,
@@ -57,22 +58,22 @@ const Services = () => {
   return (
     <section
       id="services"
-      className="bg-[#070b14] text-white py-24 px-6 md:px-12 lg:px-16"
+      className="bg-base-100 text-base-content py-24 px-6 md:px-12 lg:px-16"
     >
       <div className="max-w-7xl mx-auto">
         {/* SECTION HEADER */}
         <div className="text-center mb-16">
-          <p className="text-cyan-400 font-semibold tracking-widest mb-3">
+          <p className="text-primary font-semibold tracking-widest mb-3">
             WHAT I OFFER
           </p>
 
           <h2 className="text-4xl md:text-5xl font-bold">
-            My <span className="text-cyan-400">Services</span>
+            My <span className="text-primary">Services</span>
           </h2>
 
-          <div className="w-24 h-1 bg-cyan-400 mx-auto mt-5 rounded-full"></div>
+          <div className="w-24 h-1 bg-primary mx-auto mt-5 rounded-full"></div>
 
-          <p className="text-gray-400 max-w-2xl mx-auto mt-6 leading-7">
+          <p className="text-base-content/70 max-w-2xl mx-auto mt-6 leading-7">
             I provide software development and database solutions to help
             businesses build reliable, scalable and efficient digital
             applications.
@@ -84,32 +85,32 @@ const Services = () => {
           {services.map((service) => (
             <div
               key={service.number}
-              className="group relative bg-[#0d1420] border border-white/10 rounded-2xl p-7 hover:border-cyan-400/60 hover:-translate-y-2 hover:shadow-[0_0_30px_#22d3ee15] transition-all duration-300"
+              className="group relative bg-base-200 border border-base-300 rounded-2xl p-7 hover:border-primary/60 hover:-translate-y-2 hover:shadow-[0_0_30px_#22d3ee15] transition-all duration-300"
             >
               {/* CARD NUMBER */}
               <div className="flex justify-between items-center mb-7">
-                <div className="text-3xl text-cyan-400 bg-cyan-400/10 p-4 rounded-xl group-hover:bg-cyan-400 group-hover:text-black transition duration-300">
+                <div className="text-3xl text-primary bg-primary/10 p-4 rounded-xl group-hover:bg-primary group-hover:text-primary-content transition duration-300">
                   {service.icon}
                 </div>
 
-                <span className="text-gray-600 text-2xl font-bold">
+                <span className="text-base-content/40 text-2xl font-bold">
                   {service.number}
                 </span>
               </div>
 
               {/* CARD CONTENT */}
-              <h3 className="text-xl font-bold mb-4 group-hover:text-cyan-400 transition duration-300">
+              <h3 className="text-xl font-bold mb-4 group-hover:text-primary transition duration-300">
                 {service.title}
               </h3>
 
-              <p className="text-gray-400 text-sm leading-7 mb-6">
+              <p className="text-base-content/70 text-sm leading-7 mb-6">
                 {service.description}
               </p>
 
               {/* BOTTOM LINK */}
               <a
                 href="#contact"
-                className="inline-flex items-center gap-2 text-cyan-400 font-semibold text-sm hover:gap-4 transition-all duration-300"
+                className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-4 transition-all duration-300"
               >
                 Discuss Project
                 <FaArrowRight />
@@ -119,18 +120,18 @@ const Services = () => {
         </div>
 
         {/* BOTTOM CTA */}
-        <div className="mt-16 text-center bg-[#0d1420] border border-cyan-400/20 rounded-2xl p-8 md:p-12">
+        <div className="mt-16 text-center bg-base-200 border border-primary/20 rounded-2xl p-8 md:p-12">
           <h3 className="text-2xl md:text-3xl font-bold mb-4">
             Have a Project in Mind?
           </h3>
 
-          <p className="text-gray-400 mb-7 max-w-xl mx-auto">
+          <p className="text-base-content/70 mb-7 max-w-xl mx-auto">
             Let's discuss your project and build something meaningful together.
           </p>
 
           <a
             href="#contact"
-            className="btn bg-cyan-400 text-slate-950 border-none font-bold hover:bg-cyan-300 shadow-[0_0_20px_#22d3ee30]"
+            className="btn btn-primary font-bold shadow-[0_0_20px_#22d3ee30]"
           >
             Let's Work Together
             <FaArrowRight />

@@ -1,8 +1,36 @@
 @import "tailwindcss";
-@plugin "daisyui";
 
-@theme {
-  --color-cyan-custom: #22d3ee;
+@plugin "daisyui" {
+  themes: light, navy --default;
+}
+
+/* Custom Navy Theme */
+@plugin "daisyui/theme" {
+  name: "navy";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: #071426;
+  --color-base-200: #0d2038;
+  --color-base-300: #18314d;
+  --color-base-content: #ffffff;
+
+  --color-primary: #22d3ee;
+  --color-primary-content: #071426;
+
+  --color-secondary: #0e7490;
+  --color-secondary-content: #ffffff;
+
+  --color-accent: #22d3ee;
+  --color-accent-content: #071426;
+
+  --color-neutral: #18314d;
+  --color-neutral-content: #ffffff;
+
+  --color-info: #22d3ee;
+  --color-success: #22c55e;
+  --color-warning: #facc15;
+  --color-error: #ef4444;
 }
 
 html {
@@ -10,7 +38,6 @@ html {
 }
 
 body {
-  background: #0b1119;
-  color: #f1f5f9;
+  margin: 0;
   font-family: Arial, sans-serif;
 }

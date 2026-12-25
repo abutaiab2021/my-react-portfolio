@@ -1,10 +1,8 @@
+
 import {
-    FaBuilding,
     FaDatabase,
     FaServer,
     FaCode,
-    FaNetworkWired,
-    FaLaptopCode,
     FaBriefcase,
 } from "react-icons/fa";
 
@@ -64,7 +62,6 @@ const experiences = [
         ],
         technologies: ["Software Development", "Database", "ERP", "IT Support"],
     },
-
     {
         id: 4,
         company: "Walletmix",
@@ -83,34 +80,32 @@ const experiences = [
         ],
         technologies: ["HTML", "CSS", "Bootstrap"],
     },
-
 ];
 
 const Experiences = () => {
     return (
         <section
             id="experiences"
-            className="bg-[#030b17] text-white py-24 px-6 md:px-12 lg:px-20"
+            className="bg-base-100 text-base-content py-24 px-6 md:px-12 lg:px-20"
         >
             <div className="max-w-7xl mx-auto">
-
                 {/* SECTION HEADER */}
                 <div className="text-center mb-16">
-                    <p className="text-cyan-400 font-semibold tracking-[4px] mb-3">
+                    <p className="text-primary font-semibold tracking-[4px] mb-3">
                         MY CAREER JOURNEY
                     </p>
 
                     <h2 className="text-4xl md:text-5xl font-bold">
                         Professional{" "}
-                        <span className="text-cyan-400">Experience</span>
+                        <span className="text-primary">Experience</span>
                     </h2>
 
-                    <p className="text-gray-400 max-w-2xl mx-auto mt-5 leading-7">
+                    <p className="text-base-content/70 max-w-2xl mx-auto mt-5 leading-7">
                         My professional journey, responsibilities, and technical
                         contributions across different organizations.
                     </p>
 
-                    <div className="w-24 h-1 bg-cyan-400 mx-auto mt-5 rounded-full" />
+                    <div className="w-24 h-1 bg-primary mx-auto mt-5 rounded-full" />
                 </div>
 
                 {/* EXPERIENCE CARDS */}
@@ -118,22 +113,22 @@ const Experiences = () => {
                     {experiences.map((exp) => (
                         <div
                             key={exp.id}
-                            className="group relative bg-[#0d1420] border border-white/10
+                            className="group relative bg-base-200 border border-base-300
               rounded-2xl p-6 md:p-8
-              hover:border-cyan-400/60
+              hover:border-primary/60
               hover:-translate-y-2
               hover:shadow-[0_0_30px_#22d3ee20]
               transition-all duration-500"
                         >
                             {/* TOP CONTENT */}
                             <div className="flex items-start gap-4 mb-6">
-
                                 {/* COMPANY LOGO STYLE */}
-                                <div className="w-16 h-16 shrink-0 rounded-xl
-                  bg-cyan-400/10 border border-cyan-400/30
+                                <div
+                                    className="w-16 h-16 shrink-0 rounded-xl
+                  bg-primary/10 border border-primary/30
                   flex flex-col items-center justify-center
-                  text-cyan-400 group-hover:bg-cyan-400
-                  group-hover:text-black transition duration-300"
+                  text-primary group-hover:bg-primary
+                  group-hover:text-primary-content transition duration-300"
                                 >
                                     <span className="text-xl font-extrabold">
                                         {exp.shortName}
@@ -143,23 +138,23 @@ const Experiences = () => {
                                 {/* COMPANY INFO */}
                                 <div className="flex-1">
                                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                                        <h3 className="text-xl font-bold group-hover:text-cyan-400 transition">
+                                        <h3 className="text-xl font-bold group-hover:text-primary transition">
                                             {exp.company}
                                         </h3>
 
                                         {exp.current && (
-                                            <span className="text-xs bg-green-400/10 text-green-400
-                        border border-green-400/30 px-3 py-1 rounded-full">
+                                            <span className="text-xs bg-success/10 text-success
+                        border border-success/30 px-3 py-1 rounded-full">
                                                 Current
                                             </span>
                                         )}
                                     </div>
 
-                                    <p className="text-cyan-400 font-semibold">
+                                    <p className="text-primary font-semibold">
                                         {exp.position}
                                     </p>
 
-                                    <div className="flex flex-wrap gap-3 text-sm text-gray-400 mt-2">
+                                    <div className="flex flex-wrap gap-3 text-sm text-base-content/60 mt-2">
                                         <span>{exp.duration}</span>
                                         <span>•</span>
                                         <span>{exp.experience}</span>
@@ -168,12 +163,12 @@ const Experiences = () => {
                             </div>
 
                             {/* DIVIDER */}
-                            <div className="h-px bg-gradient-to-r from-cyan-400/50 to-transparent mb-6" />
+                            <div className="h-px bg-gradient-to-r from-primary/50 to-transparent mb-6" />
 
                             {/* RESPONSIBILITIES */}
                             <div className="mb-6">
                                 <h4 className="text-lg font-bold mb-4 flex items-center gap-2">
-                                    <FaBriefcase className="text-cyan-400" />
+                                    <FaBriefcase className="text-primary" />
                                     Key Responsibilities
                                 </h4>
 
@@ -181,9 +176,9 @@ const Experiences = () => {
                                     {exp.responsibilities.map((item, index) => (
                                         <li
                                             key={index}
-                                            className="flex gap-3 text-sm text-gray-300 leading-6"
+                                            className="flex gap-3 text-sm text-base-content/80 leading-6"
                                         >
-                                            <span className="text-cyan-400 mt-1">▹</span>
+                                            <span className="text-primary mt-1">▹</span>
                                             <span>{item}</span>
                                         </li>
                                     ))}
@@ -192,7 +187,7 @@ const Experiences = () => {
 
                             {/* TECHNOLOGIES */}
                             <div>
-                                <h4 className="text-sm font-bold text-gray-300 mb-3">
+                                <h4 className="text-sm font-bold text-base-content/80 mb-3">
                                     Technologies & Skills
                                 </h4>
 
@@ -200,19 +195,17 @@ const Experiences = () => {
                                     {exp.technologies.map((tech) => (
                                         <span
                                             key={tech}
-                                            className="text-xs text-cyan-300 bg-cyan-400/10
-                      border border-cyan-400/20 px-3 py-2 rounded-full"
+                                            className="text-xs text-primary bg-primary/10
+                      border border-primary/20 px-3 py-2 rounded-full"
                                         >
                                             {tech}
                                         </span>
                                     ))}
                                 </div>
                             </div>
-
                         </div>
                     ))}
                 </div>
-
             </div>
         </section>
     );
