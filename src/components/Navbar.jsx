@@ -19,31 +19,49 @@ const Navbar = ({ theme, toggleTheme }) => {
   ];
 
   useEffect(() => {
-    const sections = menuItems
-      .map((item) => document.getElementById(item.id))
-      .filter(Boolean);
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        rootMargin: "-30% 0px -60% 0px",
+      // At the bottom of the page, activate Contact
+      if (scrollPosition + windowHeight >= documentHeight - 10) {
+        setActiveSection("contact");
+        return;
       }
-    );
 
-    sections.forEach((section) => observer.observe(section));
+      // Find the section nearest to the navbar
+      let currentSection = "home";
 
-    return () => observer.disconnect();
+      menuItems.forEach((item) => {
+        const section = document.getElementById(item.id);
+
+        if (section) {
+          const sectionTop = section.offsetTop;
+
+          if (scrollPosition + 150 >= sectionTop) {
+            currentSection = item.id;
+          }
+        }
+      });
+
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    // Set the correct section on initial load
+    handleScroll();
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 bg-base-100/95 backdrop-blur-md border-b border-base-300">
-
       <div className="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
 
         {/* LOGO + NAME */}
@@ -66,23 +84,19 @@ const Navbar = ({ theme, toggleTheme }) => {
               <a
                 href={`#${item.id}`}
                 onClick={() => setActiveSection(item.id)}
-                className={`relative py-3 transition duration-300
-                  ${activeSection === item.id
-                    ? "text-primary font-bold"
-                    : "text-base-content/70 hover:text-primary"
-                  }
-                `}
+                className={`relative py-3 transition duration-300 ${activeSection === item.id
+                  ? "text-primary font-bold"
+                  : "text-base-content/70 hover:text-primary"
+                  }`}
               >
                 {item.name}
 
                 {/* ACTIVE UNDERLINE */}
                 <span
-                  className={`absolute left-0 -bottom-1 h-1 bg-primary rounded-full transition-all duration-300
-                    ${activeSection === item.id
-                      ? "w-full shadow-[0_0_12px_#22d3ee]"
-                      : "w-0"
-                    }
-                  `}
+                  className={`absolute left-0 -bottom-1 h-1 bg-primary rounded-full transition-all duration-300 ${activeSection === item.id
+                    ? "w-full shadow-[0_0_12px_#22d3ee]"
+                    : "w-0"
+                    }`}
                 />
               </a>
             </li>
@@ -92,6 +106,7 @@ const Navbar = ({ theme, toggleTheme }) => {
         {/* DESKTOP HIRE ME */}
         <a
           href="#contact"
+          onClick={() => setActiveSection("contact")}
           className="hidden md:inline-flex btn btn-primary rounded-full px-7 transition duration-300"
         >
           Hire Me →
@@ -124,6 +139,7 @@ const Navbar = ({ theme, toggleTheme }) => {
 
         {/* MOBILE HAMBURGER BUTTON */}
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
           className="md:hidden text-primary text-2xl p-2"
           aria-label={isOpen ? "Close menu" : "Open menu"}
@@ -163,7 +179,10 @@ const Navbar = ({ theme, toggleTheme }) => {
           <li className="pt-2">
             <a
               href="#contact"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setActiveSection("contact");
+                setIsOpen(false);
+              }}
               className="btn btn-primary w-full rounded-full"
             >
               Hire Me →
