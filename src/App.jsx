@@ -33,19 +33,22 @@ function App() {
 
   return (
     <>
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <>
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Services />
-        <Experiences />
-        <Training />
-        <Projects />
-        <Contact />
-        <Footer></Footer>
-      </main>
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Services />
+          <Experiences />
+          <Training />
+          <Projects />
+          <Contact />
+        </main>
+
+        <Footer theme={theme} />
+      </>
     </>
   );
 }
