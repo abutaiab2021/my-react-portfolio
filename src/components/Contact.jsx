@@ -44,13 +44,13 @@ const Contact = () => {
         {
             icon: <FaEnvelope />,
             title: "Email",
-            value: "your-email@example.com",
+            value: "abutaiabcse95@gmail.com",
             link: "mailto:your-email@example.com",
         },
         {
             icon: <FaPhoneAlt />,
             title: "Phone",
-            value: "+880 1XXXXXXXXX",
+            value: "+880 16860-87468",
             link: "tel:+8801XXXXXXXXX",
         },
         {
