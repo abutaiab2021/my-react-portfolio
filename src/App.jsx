@@ -1,4 +1,3 @@
-
 import "./App.css";
 
 import { useState, useEffect } from "react";
@@ -12,10 +11,9 @@ import Services from "./components/Services";
 import Skills from "./components/Skills";
 import Training from "./components/Trainings";
 import Contact from "./components/Contact";
-
+import Footer from "./components/Footer";
 
 function App() {
-
   // Default Theme = Navy
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("theme") || "navy";
@@ -30,17 +28,12 @@ function App() {
 
   // Toggle Theme
   const toggleTheme = () => {
-    setTheme((previousTheme) =>
-      previousTheme === "navy" ? "light" : "navy"
-    );
+    setTheme((previousTheme) => (previousTheme === "navy" ? "light" : "navy"));
   };
 
   return (
     <>
-      <Navbar
-        theme={theme}
-        toggleTheme={toggleTheme}
-      />
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       <main>
         <Hero />
@@ -51,6 +44,7 @@ function App() {
         <Training />
         <Projects />
         <Contact />
+        <Footer></Footer>
       </main>
     </>
   );
